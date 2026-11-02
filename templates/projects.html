@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Projects · {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="page">
+  <h1 class="page-title">Projects</h1>
+  {% if projects %}
+  <div class="cards">
+    {% for p in projects %}
+    <a class="card link" href="/projects/{{ p['id'] }}">
+      {% if p['image'] %}
+      <img class="thumb" src="{{ url_for('static', filename='uploads/' + p['image']) }}" alt="{{ p['title'] }}">
+      {% endif %}
+      <h3>{{ p['title'] }}</h3>
+      <p>{{ p['summary'] }}</p>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">No projects yet. Check back soon.</p>
+  {% endif %}
+</section>
+{% endblock %}

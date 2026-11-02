@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit project' if editing else 'New project' }}{% endblock %}
+
+{% block content %}
+<section class="page narrow">
+  <a class="back" href="/admin">← Dashboard</a>
+  <h1 class="page-title">{{ 'Edit project' if editing else 'New project' }}</h1>
+
+  <form class="form" method="post" enctype="multipart/form-data">
+    <label for="title">Title</label>
+    <input id="title" name="title" value="{{ form.get('title', '') }}" required>
+
+    <label for="summary">Short summary (shows on the card)</label>
+    <input id="summary" name="summary" value="{{ form.get('summary', '') }}" required>
+
+    <label for="description">Full description</label>
+    <textarea id="description" name="description" rows="8">{{ form.get('description', '') }}</textarea>
+
+    <label for="tools">Tools used (separate with commas)</label>
+    <input id="tools" name="tools" value="{{ form.get('tools', '') }}" placeholder="Python, Plotly Dash, pandas">
+
+    <label for="link">Link (optional)</label>
+    <input id="link" name="link" value="{{ form.get('link', '') }}" placeholder="https://...">
+
+    <label for="image">Cover image (optional, max 5 MB)</label>
+    <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp">
+    {% if editing and current_image %}
+    <p class="note">A cover image is already set. Choose a new file only if you want to replace it.</p>
+    {% endif %}
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <button class="btn primary" type="submit">{{ 'Save changes' if editing else 'Publish project' }}</button>
+  </form>
+</section>
+{% endblock %}

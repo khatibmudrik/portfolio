@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Hello, I'm</p>
+    <h1>{{ profile.name }}</h1>
+    <p class="role">{{ profile.role }}</p>
+    <p class="bio">{{ profile.bio }}</p>
+    <div class="actions">
+      <a class="btn primary" href="/projects">View my projects</a>
+      <a class="btn ghost" href="#contact">Contact me</a>
+    </div>
+  </div>
+
+  <div class="hero-photo">
+    <div class="frame">
+      <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="{{ profile.name }}">
+    </div>
+    <div class="badge">Ardhi University · Data Science &amp; AI</div>
+  </div>
+</section>
+
+<section class="what">
+  <h2>What I do</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="icon">∑</div>
+      <h3>Data Science</h3>
+      <p>Forecasting models and data analysis that turn raw numbers into decisions.</p>
+    </article>
+    <article class="card">
+      <div class="icon">◎</div>
+      <h3>AI Engineering</h3>
+      <p>AI tools built for real Tanzanian problems.</p>
+    </article>
+    <article class="card">
+      <div class="icon">▦</div>
+      <h3>Dashboards</h3>
+      <p>Clear, automated dashboards with Plotly Dash and Power BI.</p>
+    </article>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Get in touch</h2>
+  <div class="cards">
+    <a class="card link" href="tel:{{ profile.phone }}"><h3>Phone</h3><p>{{ profile.phone }}</p></a>
+    <a class="card link" href="{{ profile.linkedin }}" target="_blank" rel="noopener"><h3>LinkedIn</h3><p>Connect with me</p></a>
+    <a class="card link" href="{{ profile.github }}" target="_blank" rel="noopener"><h3>GitHub</h3><p>See my code</p></a>
+  </div>
+</section>
+{% endblock %}

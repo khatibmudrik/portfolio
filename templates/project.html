@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ project['title'] }} · {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="page">
+  <a class="back" href="/projects">← All projects</a>
+  <h1 class="page-title">{{ project['title'] }}</h1>
+  <p class="lead">{{ project['summary'] }}</p>
+  {% if project['image'] %}
+  <img class="cover" src="{{ url_for('static', filename='uploads/' + project['image']) }}" alt="{{ project['title'] }}">
+  {% endif %}
+
+  {% if project['tools'] %}
+  <div class="chips">
+    {% for t in project['tools'].split(',') %}
+    <span class="chip">{{ t.strip() }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if project['description'] %}
+  <div class="body-text">{{ project['description'] }}</div>
+  {% endif %}
+
+  {% if project['link'] %}
+  <a class="btn primary" href="{{ project['link'] }}" target="_blank">Open project</a>
+  {% endif %}
+</section>
+{% endblock %}
