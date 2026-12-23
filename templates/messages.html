@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Messages{% endblock %}
+
+{% block content %}
+<section class="page">
+  <a class="back" href="/admin">← Dashboard</a>
+  <h1 class="page-title">Messages</h1>
+
+  {% if messages %}
+  <div class="msg-list">
+    {% for m in messages %}
+    <article class="msg">
+      <div class="msg-head">
+        <div>
+          <strong>{{ m['name'] }}</strong>
+          {% if not m['is_read'] %}<span class="pill-new">New</span>{% endif %}
+          <div class="note"><a href="mailto:{{ m['email'] }}">{{ m['email'] }}</a> · {{ m['reason'] }} · {{ m['created_at'][:16] }} UTC</div>
+        </div>
+        <form method="post" action="/admin/messages/delete/{{ m['id'] }}"
+              onsubmit="return confirm('Delete this message?')">
+          <button class="small danger" type="submit">Delete</button>
+        </form>
+      </div>
+      <p class="msg-body">{{ m['message'] }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">No messages yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

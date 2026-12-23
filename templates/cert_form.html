@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit certificate' if editing else 'New certificate' }}{% endblock %}
+
+{% block content %}
+<section class="page narrow">
+  <a class="back" href="/admin#certificates">← Dashboard</a>
+  <h1 class="page-title">{{ 'Edit certificate' if editing else 'New certificate' }}</h1>
+
+  <form class="form" method="post" enctype="multipart/form-data">
+    <label for="kind">Type</label>
+    <input id="kind" name="kind" list="kinds" value="{{ form.get('kind', '') }}" placeholder="Certificate of Completion" required>
+    <datalist id="kinds">
+      <option value="Certificate of Completion">
+      <option value="Certificate of Participation">
+      <option value="Certificate of Recognition">
+      <option value="Certificate of Volunteer Service">
+    </datalist>
+
+    <label for="title">Title</label>
+    <input id="title" name="title" value="{{ form.get('title', '') }}" placeholder="Name of the course or event" required>
+
+    <label for="issuer">Issued by</label>
+    <input id="issuer" name="issuer" value="{{ form.get('issuer', '') }}" placeholder="Organisation or institution" required>
+
+    <label for="details">Date and details (optional)</label>
+    <input id="details" name="details" value="{{ form.get('details', '') }}" placeholder="March 2026 · Highly Commendable Performance">
+
+    <label for="file">Certificate file (PDF or image, max 10 MB)</label>
+    <input id="file" name="file" type="file" accept="application/pdf,image/png,image/jpeg,image/webp">
+    {% if editing and current_file %}
+    <p class="note">A file is already attached. Choose a new one only to replace it.</p>
+    {% endif %}
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <button class="btn primary" type="submit">{{ 'Save changes' if editing else 'Add certificate' }}</button>
+  </form>
+</section>
+{% endblock %}

@@ -32,7 +32,7 @@
     <article class="card">
       <div class="icon">◎</div>
       <h3>AI Engineering</h3>
-      <p>AI tools built for real Tanzanian problems.</p>
+      <p>AI tools built for real Tanzanian problems, from farms to land.</p>
     </article>
     <article class="card">
       <div class="icon">▦</div>
@@ -42,12 +42,97 @@
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <h2>Get in touch</h2>
+<!-- SKILLS -->
+<section class="block" id="skills">
+  <h2>Skills</h2>
   <div class="cards">
-    <a class="card link" href="tel:{{ profile.phone }}"><h3>Phone</h3><p>{{ profile.phone }}</p></a>
-    <a class="card link" href="{{ profile.linkedin }}" target="_blank" rel="noopener"><h3>LinkedIn</h3><p>Connect with me</p></a>
-    <a class="card link" href="{{ profile.github }}" target="_blank" rel="noopener"><h3>GitHub</h3><p>See my code</p></a>
+    {% for g in skills %}
+    <article class="card">
+      <h3>{{ g['group'] }}</h3>
+      <div class="skill-chips">
+        {% for s in g['list'] %}<span class="chip">{{ s }}</span>{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
   </div>
+</section>
+
+<!-- CV -->
+<section class="block" id="cv">
+  <h2>Curriculum Vitae</h2>
+  {% if cv %}
+  <p class="muted">Read it here, open it full screen, or download a copy.</p>
+  <div class="cv-actions">
+    <a class="btn primary" href="{{ url_for('static', filename='uploads/' + cv) }}" target="_blank" rel="noopener">View CV</a>
+    <a class="btn ghost" href="{{ url_for('static', filename='uploads/' + cv) }}" download="{{ profile.name }} CV.pdf">Download CV</a>
+  </div>
+ 
+  {% else %}
+  <p class="empty">My CV will be available here soon.</p>
+  {% endif %}
+</section>
+
+<!-- CERTIFICATES -->
+<section class="block" id="certificates">
+  <h2>Certificates</h2>
+  {% if certs %}
+  <p class="muted">Click any certificate to view the full document.</p>
+  <div class="cert-grid">
+    {% for c in certs %}
+    {% set tag = 'a' if c['file'] else 'div' %}
+    <{{ tag }} class="cert"{% if c['file'] %} href="{{ url_for('static', filename='uploads/' + c['file']) }}" target="_blank" rel="noopener"{% endif %}>
+      <span class="cert-kind">{{ c['kind'] }}</span>
+      <h3>{{ c['title'] }}</h3>
+      <p class="cert-issuer">{{ c['issuer'] }}</p>
+      {% if c['details'] %}<p class="cert-details">{{ c['details'] }}</p>{% endif %}
+      {% if c['file'] %}<span class="cert-link">View certificate ↗</span>{% endif %}
+    </{{ tag }}>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Certificates will appear here soon.</p>
+  {% endif %}
+</section>
+
+<!-- CONTACT -->
+<section class="block" id="contact">
+  <p class="mini">Contact</p>
+  <h2 class="big-title">Let us work together</h2>
+
+  <div class="contact-strip">
+    <a href="mailto:{{ profile.email }}"><span class="mini">Email</span><strong>{{ profile.email }}</strong></a>
+    <a href="tel:{{ profile.phone }}"><span class="mini">Phone</span><strong>{{ profile.phone }}</strong></a>
+    <a href="{{ profile.linkedin }}" target="_blank" rel="noopener"><span class="mini">LinkedIn</span><strong>View profile ↗</strong></a>
+    <a href="{{ profile.github }}" target="_blank" rel="noopener"><span class="mini">GitHub</span><strong>View profile ↗</strong></a>
+  </div>
+
+  <form class="form contact-form" method="post" action="/contact">
+    <h3>Send a message</h3>
+    <div class="row2">
+      <div class="field">
+        <label class="mini" for="c-name">Name</label>
+        <input id="c-name" name="name" placeholder="Your name" maxlength="100" required>
+      </div>
+      <div class="field">
+        <label class="mini" for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" placeholder="your@email.com" maxlength="150" required>
+      </div>
+    </div>
+    <div class="field">
+      <label class="mini" for="c-reason">Reason</label>
+      <select id="c-reason" name="reason" required>
+        <option value="">Select one</option>
+        {% for r in reasons %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label class="mini" for="c-message">Message</label>
+      <textarea id="c-message" name="message" rows="6" placeholder="What is on your mind?" maxlength="3000" required></textarea>
+    </div>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    {% if sent %}<p class="success">Thank you. Your message has been sent.</p>{% endif %}
+    {% if error %}<p class="error">Please fill in every field with a valid email and try again.</p>{% endif %}
+    <div><button class="btn primary" type="submit">Send message</button></div>
+  </form>
 </section>
 {% endblock %}

@@ -1,40 +1,102 @@
-
 {% extends "base.html" %}
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
 <section class="page">
   <div class="dash-head">
-    <h1 class="page-title">My projects</h1>
+    <h1 class="page-title">Dashboard</h1>
     <div class="actions">
-      <a class="btn primary" href="/admin/new">+ New project</a>
+      <a class="btn ghost" href="/admin/messages">Messages{% if unread %} ({{ unread }} new){% endif %}</a>
       <a class="btn ghost" href="/admin/logout">Log out</a>
     </div>
   </div>
 
-  {% if projects %}
-  <div class="table-wrap">
-    <table class="table">
-      <tr><th>Title</th><th>Added</th><th></th></tr>
-      {% for p in projects %}
-      <tr>
-        <td><a href="/projects/{{ p['id'] }}" target="_blank">{{ p['title'] }}</a></td>
-        <td>{{ p['created_at'][:10] }}</td>
-        <td>
-          <div class="row-actions">
-            <a class="small edit" href="/admin/edit/{{ p['id'] }}">Edit</a>
-            <form method="post" action="/admin/delete/{{ p['id'] }}"
-                  onsubmit="return confirm('Delete this project?')">
-              <button class="small danger" type="submit">Delete</button>
-            </form>
-          </div>
-        </td>
-      </tr>
-      {% endfor %}
-    </table>
+  <!-- PROJECTS -->
+  <div class="dash-section" id="projects">
+    <div class="dash-head">
+      <h2>Projects</h2>
+      <a class="btn primary" href="/admin/new">+ New project</a>
+    </div>
+    {% if projects %}
+    <div class="table-wrap">
+      <table class="table">
+        <tr><th>Title</th><th>Added</th><th></th></tr>
+        {% for p in projects %}
+        <tr>
+          <td><a href="/projects/{{ p['id'] }}" target="_blank">{{ p['title'] }}</a></td>
+          <td>{{ p['created_at'][:10] }}</td>
+          <td>
+            <div class="row-actions">
+              <a class="small edit" href="/admin/edit/{{ p['id'] }}">Edit</a>
+              <form method="post" action="/admin/delete/{{ p['id'] }}"
+                    onsubmit="return confirm('Delete this project?')">
+                <button class="small danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% else %}
+    <p class="empty">No projects yet.</p>
+    {% endif %}
   </div>
-  {% else %}
-  <p class="empty">No projects yet. Click "New project" to add your first one.</p>
-  {% endif %}
+
+  <!-- CERTIFICATES -->
+  <div class="dash-section" id="certificates">
+    <div class="dash-head">
+      <h2>Certificates</h2>
+      <a class="btn primary" href="/admin/cert/new">+ New certificate</a>
+    </div>
+    {% if certs %}
+    <div class="table-wrap">
+      <table class="table">
+        <tr><th>Certificate</th><th>Issuer</th><th>File</th><th></th></tr>
+        {% for c in certs %}
+        <tr>
+          <td>{{ c['title'] }}<br><span class="note">{{ c['kind'] }}</span></td>
+          <td>{{ c['issuer'] }}</td>
+          <td>{% if c['file'] %}<a href="{{ url_for('static', filename='uploads/' + c['file']) }}" target="_blank">Open</a>{% else %}<span class="note">None</span>{% endif %}</td>
+          <td>
+            <div class="row-actions">
+              <a class="small edit" href="/admin/cert/edit/{{ c['id'] }}">Edit</a>
+              <form method="post" action="/admin/cert/delete/{{ c['id'] }}"
+                    onsubmit="return confirm('Delete this certificate?')">
+                <button class="small danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% else %}
+    <p class="empty">No certificates yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- CV -->
+  <div class="dash-section" id="cv">
+    <div class="dash-head"><h2>CV</h2></div>
+    {% if cv %}
+    <p class="note">Current CV: <a href="{{ url_for('static', filename='uploads/' + cv) }}" target="_blank">open</a>. Uploading a new file replaces it.</p>
+    {% else %}
+    <p class="note">No CV uploaded yet.</p>
+    {% endif %}
+    <form class="form cv-form" method="post" action="/admin/cv" enctype="multipart/form-data">
+      <label for="cv-file">PDF file (max 10 MB)</label>
+      <input id="cv-file" name="cv" type="file" accept="application/pdf" required>
+      {% if cv_error %}<p class="error">The CV must be a PDF file.</p>{% endif %}
+      <div class="row-actions">
+        <button class="btn primary" type="submit">{{ 'Replace CV' if cv else 'Upload CV' }}</button>
+      </div>
+    </form>
+    {% if cv %}
+    <form method="post" action="/admin/cv/delete" onsubmit="return confirm('Remove the CV from the site?')" class="cv-remove">
+      <button class="small danger" type="submit">Remove CV</button>
+    </form>
+    {% endif %}
+  </div>
 </section>
 {% endblock %}
